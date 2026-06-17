@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichas por Tablero - Kit de Campaña 2026-2030</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           VARIABLES Y RESET
+        ============================================ */
+        :root {
+            --morado-principal: #4e3682;
+            --morado-oscuro: #2c0854;
+            --morado-claro: #b489d6;
+            --naranja: #ed8f20;
+            --negro-puro: #0d0d0d;
+            --negro-suave: #1a1a1a;
+            --blanco: #FFFFFF;
+            --gris-claro: #f0ecf5;
+            --azul-petro: #4a90d9;
+            --verde-cepeda: #2ecc71;
+            --rojo-no: #c0392b;
+            --rojo-texto: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--morado-principal);
+            color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--naranja);
+            color: var(--negro-puro);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--negro-puro);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--morado-principal);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--naranja);
+        }
+
+        /* ============================================
+           NAVEGACION FIJA
+        ============================================ */
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: rgba(13, 13, 13, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(78, 54, 130, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 6px;
+            padding: 0 12px;
+            overflow-x: auto;
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            align-items: center;
+        }
+
+        .nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--morado-claro);
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover {
+            background: var(--morado-principal);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.active {
+            background: var(--morado-principal);
+            color: var(--blanco);
+            border-color: var(--naranja);
+            box-shadow: 0 0 12px rgba(237, 143, 32, 0.25);
+        }
+
+        .nav-btn .num {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--naranja);
+            background: rgba(237, 143, 32, 0.15);
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-btn.active .num {
+            background: var(--naranja);
+            color: var(--negro-puro);
+        }
+
+        /* ============================================
+           HERO INICIAL
+        ============================================ */
+        .hero-main {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            background: linear-gradient(160deg, var(--morado-oscuro) 0%, var(--morado-principal) 60%, #5a3d8a 100%);
+            overflow: hidden;
+        }
+
+        .hero-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(180, 137, 214, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(237, 143, 32, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero-main::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--morado-principal), transparent);
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--naranja), #f5a623);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 40px rgba(237, 143, 32, 0.35);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-icon svg {
+            width: 48px;
+            height: 48px;
+            fill: var(--blanco);
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: clamp(28px, 6vw, 56px);
+            color: var(--blanco);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: clamp(14px, 2.5vw, 22px);
+            color: var(--morado-claro);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-desc {
+            font-size: clamp(13px, 1.8vw, 16px);
+            color: rgba(180, 137, 214, 0.85);
+            position: relative;
+            z-index: 1;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--morado-claro);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ============================================
+           SECCION TABLERO (Hero de cada tablero)
+        ============================================ */
+        .tablero-section {
+            position: relative;
+        }
+
+        .tablero-hero {
+            padding: 100px 20px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tablero-hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(180, 137, 214, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .tablero-hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tablero-label {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--negro-puro);
+            background: var(--naranja);
+            padding: 7px 18px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .tablero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: clamp(24px, 4.5vw, 44px);
+            color: var(--blanco);
+            line-height: 1.15;
+            margin-bottom: 14px;
+            letter-spacing: -0.3px;
+        }
+
+        .tablero-desc {
+            font-size: clamp(14px, 1.6vw, 17px);
+            color: rgba(180, 137, 214, 0.9);
+            line-height: 1.6;
+            max-width: 680px;
+        }
+
+        .tablero-sep {
+            width: 60px;
+            height: 4px;
+            background: var(--naranja);
+            border-radius: 2px;
+            margin-top: 18px;
+        }
+
+        /* ============================================
+           SECCION FICHAS (Fondo oscuro)
+        ============================================ */
+        .fichas-section {
+            background: linear-gradient(180deg, var(--negro-puro) 0%, var(--negro-suave) 100%);
+            padding: 50px 20px 60px;
+            position: relative;
+        }
+
+        .fichas-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(180, 137, 214, 0.3), transparent);
+        }
+
+        .fichas-grid {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+            gap: 24px;
+        }
+
+        /* ============================================
+           TARJETA DE FICHA
+        ============================================ */
+        .ficha-card {
+            background: var(--negro-suave);
+            border: 1px solid rgba(78, 54, 130, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ficha-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+            border-color: rgba(180, 137, 214, 0.5);
+        }
+
+        .ficha-header {
+            background: linear-gradient(135deg, var(--morado-oscuro), #3a1a6b);
+            padding: 16px 20px 14px;
+            border-bottom: 1px solid rgba(180, 137, 214, 0.15);
+        }
+
+        .ficha-num {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--naranja);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .ficha-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--blanco);
+            line-height: 1.3;
+        }
+
+        .ficha-body {
+            padding: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bloque {
+            padding: 14px 20px;
+            position: relative;
+        }
+
+        .bloque-petro {
+            border-left: 4px solid var(--azul-petro);
+            background: rgba(74, 144, 217, 0.04);
+        }
+
+        .bloque-cepeda {
+            border-left: 4px solid var(--verde-cepeda);
+            background: rgba(46, 204, 113, 0.04);
+        }
+
+        .bloque-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bloque-petro .bloque-label { color: var(--azul-petro); }
+        .bloque-cepeda .bloque-label { color: var(--verde-cepeda); }
+
+        .bloque-content {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bloque-content li {
+            font-size: 13.5px;
+            color: #d5d5d5;
+            line-height: 1.7;
+            padding: 3px 0;
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .bloque-content li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .bloque-petro .bloque-content li::before { background: var(--azul-petro); }
+        .bloque-cepeda .bloque-content li::before { background: var(--verde-cepeda); }
+
+        .ficha-fuente {
+            font-size: 11px;
+            color: #777;
+            font-style: italic;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .bloque-argumento {
+            background: linear-gradient(135deg, var(--naranja), #f5a623);
+            padding: 18px 20px;
+            margin-top: auto;
+        }
+
+        .bloque-argumento .bloque-label {
+            color: var(--negro-puro);
+            font-size: 10px;
+        }
+
+        .argumento-texto {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--negro-puro);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .cifra-clave {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--negro-puro);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0,0,0,0.15);
+        }
+
+        .cifra-clave svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--negro-puro);
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           CONTRASTE CON ABELARDO
+        ============================================ */
+        .contraste-box {
+            max-width: 1160px;
+            margin: 30px auto 0;
+            background: linear-gradient(135deg, var(--morado-oscuro), rgba(78, 54, 130, 0.6));
+            border: 1px solid rgba(237, 143, 32, 0.25);
+            border-radius: 14px;
+            padding: 28px 32px;
+            position: relative;
+        }
+
+        .contraste-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--naranja);
+            border-radius: 14px 0 0 14px;
+        }
+
+        .contraste-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--naranja);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contraste-text {
+            font-size: 14px;
+            color: #e8e8e8;
+            line-height: 1.7;
+        }
+
+        .contraste-dato {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--morado-claro);
+            font-style: italic;
+        }
+
+        /* ============================================
+           QUE NO DECIR
+        ============================================ */
+        .nodecir-section {
+            max-width: 1160px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .nodecir-box {
+            background: var(--negro-suave);
+            border: 2px solid var(--rojo-no);
+            border-radius: 14px;
+            padding: 28px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nodecir-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(192, 57, 43, 0.02) 10px,
+                rgba(192, 57, 43, 0.02) 20px
+            );
+            pointer-events: none;
+        }
+
+        .nodecir-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--rojo-texto);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nodecir-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nodecir-col-title {
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .nodecir-no .nodecir-col-title { color: var(--rojo-texto); }
+        .nodecir-si .nodecir-col-title { color: var(--verde-cepeda); }
+
+        .nodecir-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nodecir-list li {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.8;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .nodecir-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .nodecir-no .nodecir-list li::before { background: var(--rojo-texto); }
+        .nodecir-si .nodecir-list li::before { background: var(--verde-cepeda); }
+
+        /* ============================================
+           REGLAS DE ORO (Tablero 4)
+        ============================================ */
+        .reglas-box {
+            max-width: 1160px;
+            margin: 30px auto 0;
+            background: var(--negro-suave);
+            border: 1px solid rgba(237, 143, 32, 0.3);
+            border-radius: 14px;
+            padding: 28px 32px;
+        }
+
+        .reglas-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--naranja);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .reglas-list {
+            list-style: none;
+            counter-reset: regla;
+            padding: 0;
+            margin: 0;
+        }
+
+        .reglas-list li {
+            counter-increment: regla;
+            font-size: 13px;
+            color: #d0d0d0;
+            line-height: 1.8;
+            padding: 6px 0 6px 30px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .reglas-list li:last-child {
+            border-bottom: none;
+        }
+
+        .reglas-list li::before {
+            content: counter(regla);
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 20px;
+            height: 20px;
+            background: var(--naranja);
+            color: var(--negro-puro);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--negro-puro);
+            padding: 35px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(78, 54, 130, 0.25);
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .footer-text strong {
+            color: var(--morado-claro);
+        }
+
+        /* ============================================
+           SEPARADORES ENTRE TABLEROS
+        ============================================ */
+        .tablero-separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--naranja) 30%, var(--morado-claro) 70%, transparent 100%);
+            opacity: 0.4;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           ANIMACIONES ENTRADA
+        ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            .nav-fixed {
+                height: 56px;
+            }
+
+            .nav-btn {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .nav-btn .num {
+                width: 18px;
+                height: 18px;
+                font-size: 9px;
+            }
+
+            .fichas-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .nodecir-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .contraste-box {
+                padding: 20px 18px;
+            }
+
+            .tablero-hero {
+                padding: 80px 16px 35px;
+            }
+
+            .fichas-section {
+                padding: 35px 12px 45px;
+            }
+
+            .hero-main {
+                padding: 80px 16px 50px;
+            }
+
+            .ficha-header {
+                padding: 12px 16px;
+            }
+
+            .bloque {
+                padding: 12px 16px;
+            }
+
+            .bloque-argumento {
+                padding: 14px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-btn {
+                font-size: 10px;
+                padding: 5px 8px;
+                border-radius: 8px;
+            }
+
+            .nav-btn .num {
+                display: none;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ============================================
+         NAVEGACION FIJA
+    ============================================ -->
+    <nav class="nav-fixed">
+        <div class="nav-container">
+            <a href="#tablero1" class="nav-btn active" data-target="tablero1">
+                <span class="num">1</span>
+                <span class="nav-text-full">7 Programas</span>
+            </a>
+            <a href="#tablero2" class="nav-btn" data-target="tablero2">
+                <span class="num">2</span>
+                <span class="nav-text-full">Tranquilidad</span>
+            </a>
+            <a href="#tablero3" class="nav-btn" data-target="tablero3">
+                <span class="num">3</span>
+                <span class="nav-text-full">Ahorra Arriba</span>
+            </a>
+            <a href="#tablero4" class="nav-btn" data-target="tablero4">
+                <span class="num">4</span>
+                <span class="nav-text-full">Los Hechos</span>
+            </a>
+            <a href="#tablero5" class="nav-btn" data-target="tablero5">
+                <span class="num">5</span>
+                <span class="nav-text-full">Tu Barrio</span>
+            </a>
+            <a href="#tablero6" class="nav-btn" data-target="tablero6">
+                <span class="num">6</span>
+                <span class="nav-text-full">Herramientas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO PRINCIPAL
+    ============================================ -->
+    <section class="hero-main">
+        <div class="hero-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+        </div>
+        <h1 class="hero-title">FICHAS POR TABLERO</h1>
+        <p class="hero-subtitle">6 Tableros = 6 Sets de Fichas</p>
+        <p class="hero-desc">Kit de Campana &mdash; Plan de Gobierno 2026-2030</p>
+
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+    </section>
+
+
+
+    <!-- ============================================
+         TABLERO 1: 7 PROGRAMAS QUE SE SIENTEN DESDE EL PRIMER DIA
+    ============================================ -->
+    <section class="tablero-section" id="tablero1">
+        <div class="tablero-hero">
+            <div class="tablero-hero-content">
+                <span class="tablero-label">Tablero 1</span>
+                <h2 class="tablero-title">7 Programas que se sienten desde el primer dia</h2>
+                <p class="tablero-desc">Con el ahorro del gobierno. No con el bolsillo del pueblo. Abelardo recorta Estado 40% = cierra colegios vs. 7 programas que se pagan acabando privilegios.</p>
+                <div class="tablero-sep"></div>
+            </div>
+        </div>
+
+        <div class="fichas-section">
+            <div class="fichas-grid">
+
+                <!-- FICHA 1.1 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.1</div>
+                        <div class="ficha-title">4,2 Millones de Abuelos Protegidos</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>En 2025 el programa atiende a <strong>1.683.920 adultos mayores</strong> (Prosperidad Social, oct 2025)</li>
+                                <li>El subsidio paso de <strong>$80.000 a $230.000</strong> mensuales en octubre 2025</li>
+                                <li>La inversion mensual: <strong>$324.240 millones</strong> ($3.891.000 millones anuales)</li>
+                                <li>Personas mayores de 80 anos: <strong>$225.000 a $230.000</strong> (nivelacion)</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Presidencia.gov.co, 31 oct 2025 / RTVC Noticias, 30 oct 2025</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Ampliar de 1,68 millones a <strong>4,2 millones</strong> de beneficiarios</li>
+                                <li>Fortalecer el bono pensional para todos los beneficiarios</li>
+                                <li>Avanzar hacia la universalidad del derecho a la pension</li>
+                                <li>Financiamiento: austeridad republicana + acabar privilegios tributarios</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"El gobierno Petro ya duplico el subsidio de los abuelos de $80.000 a $230.000. Eso ya se siente. Pero solo llega a 1,7 millones. El plan de Cepeda propone llegar a 4,2 millones: casi triple. Su mama, su papa, su abuelo, merece esa proteccion."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: $230.000 ya es real. 4,2 millones es la meta.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 1.2 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.2</div>
+                        <div class="ficha-title">1,6 Millones de Familias + 200.000 Microempresas</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Colombia recibio <strong>$9.600 millones de USD</strong> del Banco Mundial para transferencias (2024)</li>
+                                <li>El gobierno Petro amplio significativamente los programas de transferencias monetarias</li>
+                                <li>Jovenes en Accion: cobertura ampliada a nivel nacional</li>
+                                <li>Renta Ciudadana operativa desde 2023 con cobertura nacional</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Hacienda, DNP, Prosperidad Social</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Ampliar a <strong>1,6 millones de familias</strong> con apoyo directo, mensual, sin burocracia</li>
+                                <li>Credito productivo para <strong>200.000 microempresas</strong></li>
+                                <li>Articulacion con el Pacto Productivo para generar empleo</li>
+                                <li>Duplicar el impacto actual con recursos recuperados de la corrupcion</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"El apoyo a familias ya existe: el gobierno Petro lo creo y lo amplio. Pero hoy no llega a todos los que lo necesitan. El plan propone 1,6 millones de familias con apoyo directo, mas credito para 200.000 microempresas como la del barrio."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 1,6M de familias + 200.000 microempresas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 1.3 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.3</div>
+                        <div class="ficha-title">$800.000 a $1 Millon por Estudiar</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Jovenes en Paz</strong>: programa de $1,2 billones con meta de 100.000 jovenes</li>
+                                <li>Retribucion economica de <strong>$1 millon mensual</strong> por estudiar y/o trabajar</li>
+                                <li>Primera etapa: <strong>10.000 jovenes</strong> vinculados (ciclo 2023)</li>
+                                <li>De esos, <strong>800 se graduaron</strong> de bachillerato o tecnico</li>
+                                <li><strong>40%</strong> tuvo alta permanencia (mas de 123 asistencias)</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Presidencia de la Republica, Prosperidad Social</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>$800.000 a $1.000.000</strong> mensual para jovenes en universidad publica o Servicio para la Paz</li>
+                                <li>Cobertura nacional sin barreras burocraticas</li>
+                                <li>Articulacion con el <strong>Acuerdo Digital</strong>: programacion e IA gratis con el SENA</li>
+                                <li><strong>75 de cada 100</strong> graduados ya se vinculan al mercado laboral</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"'Jovenes en Paz' ya paga $1 millon mensual por estudiar. Eso ya existe. Pero solo llego a 10.000 jovenes. El plan propone ampliarlo a nivel nacional: $800.000 a $1 millon para todo joven que estudie. Y ademas, programacion e IA gratis con el SENA."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: $1 millon mensual ya es real. Ampliarlo a todo el pais es la meta.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 1.4 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.4</div>
+                        <div class="ficha-title">2 Millones de Estudiantes con Utiles Gratis</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Matricula cero</strong> en 67 IES publicas: 800.000+ estudiantes beneficiados en 2024</li>
+                                <li>Cobertura al <strong>95%</strong> de matriculados en instituciones publicas</li>
+                                <li>Inversion de <strong>$4 billones</strong> entre 2023-2024 en gratuidad</li>
+                                <li><strong>190.000 nuevos estudiantes</strong> entre 2022-2024</li>
+                                <li>Desercion universitaria <strong>bajo del 8%</strong> por primera vez</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Educacion Nacional, Presidencia, jul 2024 / jul 2025</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>2 millones</strong> de estudiantes con utiles, mochila y uniforme completamente gratis</li>
+                                <li>Ampliar matricula cero a cobertura del <strong>100%</strong></li>
+                                <li>Fortalecer la educacion tecnica con el SENA</li>
+                                <li>Kits escolares que incluyan todo: utiles + mochila + uniforme + zapatos</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"La matricula gratis en la universidad ya es real: 800.000 estudiantes la tienen hoy. Pero en enero sigue siendo el mes del susto: utiles, mochila, uniforme. Una mama de tres hijos gasta mas de $300.000. El plan propone 2 millones de estudiantes con kits escolares completos."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 800.000 ya tienen matricula gratis. 2 millones tendran todo gratis.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 1.5 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.5</div>
+                        <div class="ficha-title">400.000 Personas con Discapacidad Protegidas</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>El gobierno Petro creo programas de <strong>proteccion integral</strong> para personas con discapacidad</li>
+                                <li>Se fortalecio el acceso a servicios de salud y rehabilitacion</li>
+                                <li>Se aumento la cobertura de subsidios economicos para familias cuidadoras</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Salud, Prosperidad Social</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>400.000 personas</strong> con discapacidad protegidas, de 0 a 29 anos</li>
+                                <li>Apoyo economico directo para familias cuidadoras</li>
+                                <li>Acceso prioritario a salud, rehabilitacion y educacion inclusiva</li>
+                                <li>Financiamiento: recuperacion de recursos desviados por corrupcion</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Una familia con un hijo con discapacidad gasta el triple. Los medicamentos, las terapias, los pasajes al hospital. El plan propone proteger a 400.000 personas con discapacidad con apoyo directo. No es caridad: es justicia para quienes necesitan un poco mas de ayuda."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 400.000 protegidas, de 0 a 29 anos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 1.6 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.6</div>
+                        <div class="ficha-title">5.000 Lideres Sociales con Salario Digno</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>El gobierno Petro implemento el <strong>Programa Nacional de Proteccion a Lideres y Defensores</strong></li>
+                                <li>Se fortalecio la <strong>Unidad Nacional de Proteccion (UNP)</strong></li>
+                                <li>Se crearon rutas de proteccion integral con enfoque territorial</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio del Interior, UNP</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>5.000 lideres sociales</strong> con remuneracion economica digna</li>
+                                <li>Proteccion integral: seguridad, salud mental, apoyo legal</li>
+                                <li>Reconocimiento del liderazgo social como trabajo</li>
+                                <li>Financiamiento: austeridad republicana</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Un lider social se levanta todos los dias para defender el agua, la tierra, los derechos de su comunidad. Y por eso lo amenazan. El plan propone 5.000 lideres con salario digno. Defender la vida no deberia costar la vida ni el hambre."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 5.000 lideres con remuneracion digna.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 1.7 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 1.7</div>
+                        <div class="ficha-title">$6,5 Billones al Campesino</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se creo la <strong>Comision de Enlace para el Dialogo con el Campesinado</strong></li>
+                                <li>Se implementaron jornadas de compras publicas al campo</li>
+                                <li>Se fortalecio el acceso a credito para agricultores familiares</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Agricultura, DNP</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>$6,5 billones</strong> redirigidos al campesino colombiano</li>
+                                <li>Compra publica directa al productor (<strong>sin intermediarios</strong>)</li>
+                                <li>Mercados campesinos en barrios urbanos: comida mas barata y fresca</li>
+                                <li>El campesino gana dignamente y el consumidor urbano paga menos</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"La libra de arroz pasa por siete intermediarios antes de llegar a su mesa. Cada uno le pone su ganancia. Al final usted paga el triple y el campesino recibe casi nada. El plan propone $6,5 billones para comprarle directamente al campesino."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: $6,5B al campesino = comida mas barata en su mercado.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- QUE NO DECIR - Tablero 1 -->
+            <div class="nodecir-section">
+                <div class="nodecir-box">
+                    <div class="nodecir-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2zm0-2h2V7h-2z"/></svg>
+                        Que NO decir nunca (Tablero 1)
+                    </div>
+                    <div class="nodecir-grid">
+                        <div class="nodecir-no">
+                            <div class="nodecir-col-title">NO Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Revolucion social"</li>
+                                <li>"Transformacion historica"</li>
+                                <li>"Lucha de clases"</li>
+                                <li>"Golpe al capital"</li>
+                                <li>"Paz total"</li>
+                                <li>"Comunismo" / "Socialismo"</li>
+                                <li>"Nuestro gobierno fue perfecto"</li>
+                            </ul>
+                        </div>
+                        <div class="nodecir-si">
+                            <div class="nodecir-col-title">SI Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Reconocemos errores y los corregimos"</li>
+                                <li>"Esto ya funciona, lo ampliamos"</li>
+                                <li>"Numeros que se pueden verificar"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tablero-separator"></div>
+
+
+    <!-- ============================================
+         TABLERO 2: TRANQUILIDAD SIN MIEDO
+    ============================================ -->
+    <section class="tablero-section" id="tablero2">
+        <div class="tablero-hero">
+            <div class="tablero-hero-content">
+                <span class="tablero-label">Tablero 2</span>
+                <h2 class="tablero-title">Tranquilidad sin miedo</h2>
+                <p class="tablero-desc">Prevencion que funciona. No mano dura que esconde. Jovenes en Paz reduce homicidios, Tecnologia vs extorsion protege comerciantes, La policia de confianza dialoga con la comunidad. Contraste: mano dura ciega (mega carceles) y tranquilidad inteligente (prevencion).</p>
+                <div class="tablero-sep"></div>
+            </div>
+        </div>
+
+        <div class="fichas-section">
+            <div class="fichas-grid">
+
+                <!-- FICHA 2.1 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 2.1</div>
+                        <div class="ficha-title">Jovenes en Paz: -14% Homicidios en Zonas PDET</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Jovenes en Paz</strong>: programa de $1,2 billones con meta de 100.000 jovenes</li>
+                                <li>Retribucion economica de <strong>$1 millon mensual</strong> por estudiar y/o trabajar</li>
+                                <li>Primera etapa: <strong>10.000 jovenes</strong> vinculados (ciclo 2023)</li>
+                                <li>De esos: <strong>800 se graduaron</strong> de bachillerato o tecnico</li>
+                                <li><strong>40%</strong> tuvo alta permanencia (mas de 123 asistencias)</li>
+                                <li>Reduccion del <strong>14% de homicidios</strong> en municipios PDET donde opera</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: FIP (Ideas para la Paz), Presidencia</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Fortalecer Jovenes en Paz a <strong>nivel nacional</strong> (no solo PDET)</li>
+                                <li>Ampliar cobertura a <strong>barrios urbanos</strong></li>
+                                <li>Darle futuro al joven del barrio para que no termine en una banda</li>
+                                <li>Empleo + educacion = prevencion real del delito</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"'Jovenes en Paz' ya demostro que funciona: donde llego, los homicidios bajaron 14%. El problema es que no ha llegado a todos los barrios. Abelardo propone mega carceles tipo Bukele que no reducen la delincuencia. Este plan propone darle futuro al joven del barrio."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: -14% homicidios en zonas PDET con Jovenes en Paz.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 2.2 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 2.2</div>
+                        <div class="ficha-title">Tecnologia vs Extorsion</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se implementaron <strong>sistemas de alerta temprana</strong> contra extorsion en varias ciudades</li>
+                                <li>Se fortalecio la cooperacion <strong>policia-comunidad</strong> en zonas de alta afectacion</li>
+                                <li>El hurto a personas en Bogota <strong>bajo de 137.132 (2022) a 123.393 (2025)</strong></li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Secretaria de Seguridad Bogota, Policia Nacional</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Tecnologia contra la extorsion: <strong>alertas inteligentes</strong>, rastreo de patrones</li>
+                                <li>Proteccion al <strong>comerciante del barrio</strong> contra la "vacuna"</li>
+                                <li>Coordinacion policia-comunidad con enfoque tecnologico</li>
+                                <li><strong>Sin militarizacion</strong>: inteligencia, no represion</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"El dueno de la tienda del barrio no debe pagar vacuna. El plan propone usar tecnologia para rastrear a los extorsionistas y proteger al comerciante. No con tanques: con inteligencia. Abelardo habla de mano dura pero no protege al comerciante."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: el hurto en Bogota bajo de 137.132 a 123.393.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 2.3 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 2.3</div>
+                        <div class="ficha-title">Policia de Confianza</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se fortalecio la <strong>formacion de policias en derechos humanos</strong></li>
+                                <li>Se crearon <strong>mesas de dialogo policia-comunidad</strong> en zonas priorizadas</li>
+                                <li><strong>1.500 policias</strong> fueron capacitados en mediacion comunitaria</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Defensa, Policia Nacional</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Policia de confianza</strong>: dialogo permanente con la comunidad</li>
+                                <li>Dignificar al policia para que dignifique su trabajo</li>
+                                <li><strong>Sin militarizacion</strong> del barrio</li>
+                                <li>Prevencion con cabeza, no represion con miedo</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"La policia no es el enemigo. El enemigo es el crimen organizado. El plan propone una policia que trabaje CON el barrio, no contra el. Que conozca a los vecinos, que dialogue, que prevenga. Abelardo quiere militares en las calles. Este plan quiere policias de confianza."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 1.500 policias capacitados en mediacion comunitaria.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTRASTE CON ABELARDO - Tablero 2 -->
+            <div class="contraste-box" style="margin-top: 30px;">
+                <div class="contraste-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Contraste con Abelardo (Obligatorio)
+                </div>
+                <div class="contraste-text">"Abelardo propone mega carceles tipo Bukele. Sabe lo que pasa ahi? Violacion sistematica de derechos humanos. Las mega carceles no reducen la delincuencia: la esconden. Lo que funciona es prevencion: darle futuro al joven, proteger al comerciante, construir confianza entre policia y barrio. Eso es tranquilidad inteligente."</div>
+                <div class="contraste-dato">Dato: El Salvador reporto 153 homicidios en 2024 a pesar del regimen de excepcion. La violencia no desaparece: se traslada.</div>
+            </div>
+
+            <!-- QUE NO DECIR - Tablero 2 -->
+            <div class="nodecir-section">
+                <div class="nodecir-box">
+                    <div class="nodecir-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2zm0-2h2V7h-2z"/></svg>
+                        Que NO decir nunca (Tablero 2)
+                    </div>
+                    <div class="nodecir-grid">
+                        <div class="nodecir-no">
+                            <div class="nodecir-col-title">NO Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Mano dura" (redirigir a "orden inteligente")</li>
+                                <li>"Desmontar la policia"</li>
+                                <li>"Paz total"</li>
+                                <li>"Todos los policias son violentos"</li>
+                            </ul>
+                        </div>
+                        <div class="nodecir-si">
+                            <div class="nodecir-col-title">SI Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Dignificar a la policia para que dignifique su trabajo"</li>
+                                <li>"Tranquilidad inteligente"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tablero-separator"></div>
+
+    <!-- ============================================
+         TABLERO 3: SE AHORRA ARRIBA PARA INVERTIR ABAJO
+    ============================================ -->
+    <section class="tablero-section" id="tablero3">
+        <div class="tablero-hero">
+            <div class="tablero-hero-content">
+                <span class="tablero-label">Tablero 3</span>
+                <h2 class="tablero-title">Se ahorra arriba para invertir abajo</h2>
+                <p class="tablero-desc">1 mes de ahorro = 1 colegio nuevo de 12 aulas | 1 mes = 3.200 kits escolares | 1 mes = 10 guarderias publicas operando. Abelardo recorta Estado 40% vs. Este plan recorta los sueldos ministeriales.</p>
+                <div class="tablero-sep"></div>
+            </div>
+        </div>
+
+        <div class="fichas-section">
+            <div class="fichas-grid">
+
+                <!-- FICHA 3.1 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 3.1</div>
+                        <div class="ficha-title">$162 Millones Ahorrados Mensuales</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Petro <strong>redujo su sueldo presidencial un 30%</strong> al inicio de su mandato</li>
+                                <li>Redujo los sueldos de los ministros en porcentaje similar</li>
+                                <li>Elimino viajes innecesarios de la agenda presidencial</li>
+                                <li>Redujo el gasto en eventos protocolarios</li>
+                                <li>Ahorro estimado: <strong>cientos de miles de millones</strong> en el cuatrienio</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Presidencia de la Republica</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Mantener y profundizar la <strong>reduccion salarial del gabinete</strong></li>
+                                <li><strong>$162 millones mensuales</strong> ahorrados en sueldos y lujos oficiales</li>
+                                <li>Cero lujos, cero viajes innecesarios</li>
+                                <li>Todo el ahorro va directo a los <strong>7 programas de bienestar</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Petro ya bajo su sueldo y el de los ministros un 30%. Eso ya paso. El plan propone mantener eso y redirigir el ahorro: 1 mes de sueldos recortados = 10 guarderias publicas. Abelardo propone recortar el Estado un 40%: eso cierra colegios y quita medicos. Este plan recorta el lujo de arriba para invertir en las familias de abajo."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 1 mes = 10 guarderias. 1 ano = casi 1 colegio nuevo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 3.2 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 3.2</div>
+                        <div class="ficha-title">1 Mes = 1 Colegio Nuevo de 12 Aulas</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se construyeron y entregaron <strong>colegios nuevos en zonas rurales</strong></li>
+                                <li>Se amplio la cobertura de educacion basica en regiones apartadas</li>
+                                <li>Regiones con mayor crecimiento: <strong>Vaupes +40%, Amazonas +21%, Vichada +19%</strong></li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Educacion</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Con $162M mensuales ahorrados: <strong>1 colegio nuevo de 12 aulas cada 9-10 meses</strong></li>
+                                <li>Colegios equipados con <strong>tecnologia y conectividad</strong></li>
+                                <li>Prioridad en zonas rurales y barrios populares</li>
+                                <li>Financiamiento: ahorro de sueldos ministeriales, no nuevos impuestos</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Un colegio nuevo de 12 aulas cuesta $1.500 millones. Con lo que se ahorra de los sueldos ministeriales en 10 meses, se construye un colegio completo. Eso no es una promesa: es matematica. Abelardo recorta medicos y colegios. Este plan construye colegios con el ahorro de los ministros."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 1 colegio de 12 aulas = $1.500M = 10 meses de ahorro ministerial.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 3.3 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 3.3</div>
+                        <div class="ficha-title">1 Mes = 3.200 Kits Escolares</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Matricula cero en universidades publicas: <strong>800.000+ estudiantes</strong></li>
+                                <li><strong>190.000 nuevos estudiantes</strong> entre 2022-2024</li>
+                                <li>Desercion universitaria <strong>bajo del 8%</strong> por primera vez</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Educacion, SNIES</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>1 mes de ahorro = <strong>3.200 kits escolares completos</strong> (utiles + mochila + uniforme)</li>
+                                <li><strong>2 millones de estudiantes</strong> beneficiados anualmente</li>
+                                <li>Kit valorado en ~<strong>$50.000</strong> por estudiante</li>
+                                <li>Ninguna mama se endeuda en enero</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Un kit escolar completo cuesta $50.000. Con $162 millones de ahorro mensual, se pagan 3.200 kits cada mes. En un ano: mas de 38.000 kits. Una mama de tres hijos ahorra $150.000 en enero. Eso es real, no una promesa."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 3.200 kits al mes = $50.000 cada uno = ahorro real para las familias.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 3.4 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 3.4</div>
+                        <div class="ficha-title">1 Mes = 10 Guarderias Publicas</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se crearon <strong>programas de apoyo a familias cuidadoras</strong></li>
+                                <li>Se fortalecio la red de <strong>centros de bienestar infantil</strong></li>
+                                <li>Se aumento la cobertura de primera infancia en zonas priorizadas</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: ICBF, Ministerio de Salud</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>1 mes de ahorro = <strong>10 guarderias publicas</strong> operando</li>
+                                <li>Cada guarderia cuesta ~<strong>$15M mensuales</strong> operar</li>
+                                <li>Inscripcion gratuita, servicio de calidad</li>
+                                <li>Prioridad en barrios con alta demanda</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Una guarderia privada en promedio cuesta de $400.000 a $600.000 al mes. A una mama que gana el minimo le queda la mitad del sueldo. Con lo que se ahorra de un solo ministerio al mes, se abren 10 guarderias publicas. Gratis. De calidad."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 1 mes = 10 guarderias. 1 ano = 120 guarderias nuevas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTRASTE CON ABELARDO - Tablero 3 -->
+            <div class="contraste-box" style="margin-top: 30px;">
+                <div class="contraste-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Contraste con Abelardo (Obligatorio)
+                </div>
+                <div class="contraste-text">"Abelardo propone recortar el Estado un 40%. Sabe lo que eso significa? Cerrar colegios, quitar medicos, dejar familias sin apoyo. Este plan propone recortar el sueldo de los ministros, no el servicio de su familia. Quien aprieta el cinturon: los ministros o su familia?"</div>
+            </div>
+
+            <!-- QUE NO DECIR - Tablero 3 -->
+            <div class="nodecir-section">
+                <div class="nodecir-box">
+                    <div class="nodecir-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2zm0-2h2V7h-2z"/></svg>
+                        Que NO decir nunca (Tablero 3)
+                    </div>
+                    <div class="nodecir-grid">
+                        <div class="nodecir-no">
+                            <div class="nodecir-col-title">NO Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"El Estado lo resuelve todo"</li>
+                                <li>"Planificacion central"</li>
+                                <li>"Control de precios"</li>
+                            </ul>
+                        </div>
+                        <div class="nodecir-si">
+                            <div class="nodecir-col-title">SI Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Estado eficiente que responde"</li>
+                                <li>"Menos burocracia, mas servicio"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tablero-separator"></div>
+
+
+    <!-- ============================================
+         TABLERO 4: ANTES DE VOTAR, CONOCE LOS HECHOS
+    ============================================ -->
+    <section class="tablero-section" id="tablero4">
+        <div class="tablero-hero">
+            <div class="tablero-hero-content">
+                <span class="tablero-label">Tablero 4</span>
+                <h2 class="tablero-title">Antes de votar, conoce los hechos</h2>
+                <p class="tablero-desc">Hechos publicos. No opiniones. Verificalo tu mismo. Fuentes: El Pais, La Silla Vacia, Corte Suprema. Alex Saab | 3 congresistas parapolitica | David Murcia (DMG) | 109 periodistas demandados | Jorge Pretelt.</p>
+                <div class="tablero-sep"></div>
+            </div>
+        </div>
+
+        <div class="fichas-section">
+            <div class="fichas-grid">
+
+                <!-- FICHA 4.1 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 4.1</div>
+                        <div class="ficha-title">Alex Saab: Testaferro de Maduro</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro" style="border-left-color: #e74c3c;">
+                            <div class="bloque-label" style="color: #e74c3c;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Hecho Publico
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Alex Saab es un empresario <strong>colombo-venezolano</strong> acusado por la justicia de Estados Unidos de ser <strong>testaferro de Nicolas Maduro</strong> y de lavado de dinero a gran escala.</li>
+                            </ul>
+                        </div>
+                        <div class="bloque bloque-cepeda" style="border-left-color: var(--naranja); background: rgba(237,143,32,0.04);">
+                            <div class="bloque-label" style="color: var(--naranja);">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                                Conexion con Abelardo
+                            </div>
+                            <ul class="bloque-content">
+                                <li>De la Espriella fue su <strong>abogado de 2013 a 2019</strong></li>
+                                <li>Segun reporto <strong>El Pais el 1 de junio de 2026</strong>, recibio al menos <strong>$375.000</strong> de empresas vinculadas a Saab</li>
+                                <li><strong>Daniel Coronell</strong> tambien documento esta relacion</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: El Pais (1 jun 2026), La Silla Vacia, Daniel Coronell</div>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Alex Saab es testaferro de Maduro, acusado de lavado de dinero por la justicia de Estados Unidos. Y Abelardo fue su abogado durante seis anos. Recibio al menos $375.000 de sus empresas. Lo reporto El Pais. No es un rumor: es un hecho publico. Antes de votar, conozca a quien defiende."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Fuente: El Pais, 1 junio 2026
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 4.2 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 4.2</div>
+                        <div class="ficha-title">3 Congresistas Condenados por Parapolitica</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro" style="border-left-color: #e74c3c;">
+                            <div class="bloque-label" style="color: #e74c3c;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Hecho Publico
+                            </div>
+                            <ul class="bloque-content">
+                                <li>La parapolitica fue un escandalo donde <strong>politicos se aliaron con paramilitares</strong></li>
+                                <li>Tres congresistas fueron condenados: <strong>Eleonora Pineda, Dieb Maloof y Rocio Arias</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bloque bloque-cepeda" style="border-left-color: var(--naranja); background: rgba(237,143,32,0.04);">
+                            <div class="bloque-label" style="color: var(--naranja);">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                                Conexion con Abelardo
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Los <strong>tres fueron defendidos por De la Espriella</strong></li>
+                                <li>Creo el <strong>FIPAZ</strong> que la Corte Suprema (2011) dijo que "no promovia la paz sino la proyeccion politica de los paramilitares"</li>
+                                <li>Fue <strong>fotografiado con Salvatore Mancuso</strong>, jefe paramilitar</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Corte Suprema de Justicia (2011), Comision de la Verdad, El Pais, Wikipedia</div>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Tres congresistas condenados por parapolitica. Todos defendidos por Abelardo. La Corte Suprema dijo que el FIPAZ que el creo no promovio la paz: promovio a los paramilitares. Y fue fotografiado con Salvatore Mancuso. No son acusaciones: son sentencias."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Fuente: Corte Suprema de Justicia, 2011
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 4.3 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 4.3</div>
+                        <div class="ficha-title">David Murcia (DMG): 200.000 Familias Estafadas</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro" style="border-left-color: #e74c3c;">
+                            <div class="bloque-label" style="color: #e74c3c;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Hecho Publico
+                            </div>
+                            <ul class="bloque-content">
+                                <li>David Murcia creo la <strong>piramide financiera DMG</strong> que estafó a mas de <strong>200.000 familias colombianas</strong></li>
+                                <li>Dejo a miles de personas en la ruina, muchas <strong>perdieron sus ahorros de toda la vida</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bloque bloque-cepeda" style="border-left-color: var(--naranja); background: rgba(237,143,32,0.04);">
+                            <div class="bloque-label" style="color: var(--naranja);">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                                Conexion con Abelardo
+                            </div>
+                            <ul class="bloque-content">
+                                <li>De la Espriella lo <strong>defendio en 2008</strong></li>
+                                <li>Posteriormente, Murcia <strong>mismo lo denuncio</strong>: alego que le robo <strong>$5.000 millones</strong> y que le pidio <strong>$760 millones</strong> para "tocar" congresistas</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: El Pais (1 jun 2026), El Tiempo (2008), denuncia formal de Murcia</div>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"200.000 familias estafadas por DMG. Abelardo defendio a David Murcia, el creador de esa piramide. Despues Murcia mismo lo denuncio por robarle $5.000 millones. 200.000 familias en la ruina. Y el candidato que dice defender a los nunca, defendio al que las estafó."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                200.000 familias estafadas
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 4.4 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 4.4</div>
+                        <div class="ficha-title">109 Periodistas Demandados</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro" style="border-left-color: #e74c3c;">
+                            <div class="bloque-label" style="color: #e74c3c;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Hecho Publico
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Entre <strong>2008 y 2019</strong>, De la Espriella presentó <strong>109 demandas por injuria y calumnia</strong> contra periodistas</li>
+                                <li>Tiene mas de <strong>20 demandas activas hoy</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bloque bloque-cepeda" style="border-left-color: var(--naranja); background: rgba(237,143,32,0.04);">
+                            <div class="bloque-label" style="color: var(--naranja);">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                                Conexion con Abelardo
+                            </div>
+                            <ul class="bloque-content">
+                                <li>La <strong>FLIP</strong> (Fundacion para la Libertad de Prensa) lo califica como <strong>"acoso judicial sistematico contra la prensa"</strong></li>
+                                <li>Los periodistas demandados investigan <strong>corrupcion y abuso de poder</strong></li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: FLIP, La Silla Vacia, SIP (Sociedad Interamericana de Prensa)</div>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"109 periodistas demandados por hacer su trabajo. 20 demandas activas hoy. La FLIP, que defiende la libertad de prensa, lo califica como acoso judicial sistematico. A quien le teme un candidato que dice defender la libertad? A quienes investigan."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                109 periodistas demandados. 20 activas hoy.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 4.5 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 4.5</div>
+                        <div class="ficha-title">Jorge Pretelt: Magistrado Corrupto</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro" style="border-left-color: #e74c3c;">
+                            <div class="bloque-label" style="color: #e74c3c;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Hecho Publico
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Jorge Pretelt fue <strong>magistrado de la Corte Constitucional</strong></li>
+                                <li>Fue <strong>condenado por exigir $500 millones</strong> a cambio de favorecer a una empresa en un fallo judicial</li>
+                            </ul>
+                        </div>
+                        <div class="bloque bloque-cepeda" style="border-left-color: var(--naranja); background: rgba(237,143,32,0.04);">
+                            <div class="bloque-label" style="color: var(--naranja);">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                                Conexion con Abelardo
+                            </div>
+                            <ul class="bloque-content">
+                                <li>De la Espriella lo <strong>defendio durante todo el proceso</strong></li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Corte Suprema de Justicia, Semana, El Pais</div>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Un magistrado de la Corte Constitucional que exige $500 millones por un fallo. Condenado. Y Abelardo lo defendio. El que dice combatir la corrupcion, defendio a un magistrado corrupto. Hechos publicos de la Corte Suprema. No opiniones."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                $500 millones exigidos por un fallo. Condenado.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- REGLAS DE ORO - Tablero 4 -->
+            <div class="reglas-box" style="margin-top: 30px;">
+                <div class="reglas-title">Reglas de Oro para este Tablero</div>
+                <ol class="reglas-list">
+                    <li>SIEMPRE citar la fuente: "Segun reporto El Pais..." / "La Corte Suprema dijo..." / "La FLIP documento..."</li>
+                    <li>NUNCA decir "es un bandido" o "es corrupto". Dejar que los hechos hablen solos.</li>
+                    <li>NUNCA discutir con simpatizantes de Abelardo. Dar la informacion y dejar que decidan.</li>
+                    <li>SIEMPRE terminar con: "Verifiquelo usted mismo. Ahi estan las fuentes en el QR."</li>
+                    <li>Si alguien exige pruebas: senala el QR y dice "Ahi estan los documentos originales."</li>
+                </ol>
+            </div>
+
+            <!-- QUE NO DECIR - Tablero 4 -->
+            <div class="nodecir-section">
+                <div class="nodecir-box">
+                    <div class="nodecir-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2zm0-2h2V7h-2z"/></svg>
+                        Que NO decir nunca (Tablero 4)
+                    </div>
+                    <div class="nodecir-grid">
+                        <div class="nodecir-no">
+                            <div class="nodecir-col-title">NO Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Es un bandido" / "Es corrupto"</li>
+                                <li>Opiniones sin fuente</li>
+                                <li>Discutir con simpatizantes</li>
+                            </ul>
+                        </div>
+                        <div class="nodecir-si">
+                            <div class="nodecir-col-title">SI Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>Citar siempre la fuente</li>
+                                <li>"Verifiquelo usted mismo"</li>
+                                <li>Dejar que los hechos hablen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tablero-separator"></div>
+
+    <!-- ============================================
+         TABLERO 5: TU BARRIO CRECE, NO SE ACHICA
+    ============================================ -->
+    <section class="tablero-section" id="tablero5">
+        <div class="tablero-hero">
+            <div class="tablero-hero-content">
+                <span class="tablero-label">Tablero 5</span>
+                <h2 class="tablero-title">Tu barrio crece, no se achica</h2>
+                <p class="tablero-desc">$6,5B al campesino = comida mas barata | Credito justo + comunas contratistas | Guarderias publicas para mujeres trabajadoras. Abelardo deja todo al mercado vs. este plan invierte en el barrio.</p>
+                <div class="tablero-sep"></div>
+            </div>
+        </div>
+
+        <div class="fichas-section">
+            <div class="fichas-grid">
+
+                <!-- FICHA 5.1 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 5.1</div>
+                        <div class="ficha-title">$6,5 Billones al Campesino</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se creo la <strong>Comision de Enlace para el Dialogo con el Campesinado</strong></li>
+                                <li>Se implementaron <strong>jornadas de compras publicas al campo</strong></li>
+                                <li>Se fortalecio el acceso a credito para agricultores familiares</li>
+                                <li>Se priorizo la <strong>soberania alimentaria</strong> en la agenda nacional</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Agricultura, DNP</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>$6,5 billones</strong> redirigidos al campesino colombiano</li>
+                                <li>Compra publica directa al productor (<strong>sin intermediarios</strong>)</li>
+                                <li><strong>Mercados campesinos en barrios urbanos</strong>: comida mas barata y fresca</li>
+                                <li>El campesino gana dignamente y el consumidor urbano paga menos</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"La libra de arroz pasa por siete intermediarios antes de llegar a su mesa. Cada uno le pone su ganancia. Al final usted paga el triple y el campesino recibe casi nada. El plan propone $6,5 billones para comprarle directamente al campesino. Comida mas barata y fresca en su barrio."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: $6,5B = comida mas barata en su mercado del barrio.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 5.2 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 5.2</div>
+                        <div class="ficha-title">Credito Justo + Comunas Contratistas</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se creo la <strong>Banca de las Oportunidades</strong> con creditos para microempresarios</li>
+                                <li>Se fortalecio el acceso a credito para <strong>economias populares</strong></li>
+                                <li>Se implementaron programas de financiacion para <strong>Juntas de Accion Comunal</strong></li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Hacienda, DNP</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Acceso a <strong>credito justo</strong> de la banca publica (no gota a gota al 20% mensual)</li>
+                                <li>Las <strong>Juntas de Accion Comunal pueden ser contratistas del Estado</strong></li>
+                                <li>Proteccion tecnologica contra la extorsion para comerciantes</li>
+                                <li><strong>Pacto Productivo</strong>: el pequeno negocio es el motor de la economia</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"El dueno de la tienda del barrio paga el 20% mensual al gota a gota. Eso es usura legalizada. El plan propone credito justo de la banca publica, con tasas razonables. Y su Junta de Accion Comunal puede ser contratista del Estado. Su negocio no solo crece: se fortalece."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: credito justo + comunas contratistas = barrio que crece.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 5.3 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 5.3</div>
+                        <div class="ficha-title">Guarderias Publicas para Mujeres Trabajadoras</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>Se crearon <strong>programas de apoyo a familias cuidadoras</strong></li>
+                                <li>Se fortalecio la red de <strong>centros de bienestar infantil</strong></li>
+                                <li>Se aumento la cobertura de primera infancia en zonas priorizadas</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: ICBF, Ministerio de Salud</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Guarderias publicas</strong> en barrios que mas las necesitan</li>
+                                <li>Inscripcion gratuita, servicio de calidad</li>
+                                <li>Una mama que hoy paga $500.000 en privada, <strong>ahorra todo con guarderia publica</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"Una mama que trabaja paga $400.000 a $600.000 en guarderia privada. Si gana el minimo, le queda la mitad del sueldo. El plan propone guarderias publicas: gratis, de calidad, cerca de su casa. Esa mama puede trabajar tranquila, estudiar, ahorrar. Abelardo recorta servicios. Este plan los crea."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: $500.000 ahorrados mensuales por familia = guarderia publica.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTRASTE CON ABELARDO - Tablero 5 -->
+            <div class="contraste-box" style="margin-top: 30px;">
+                <div class="contraste-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Contraste con Abelardo (Obligatorio)
+                </div>
+                <div class="contraste-text">"Abelardo propone recortar el Estado un 40% y dejar todo al mercado. Eso significa: su negocio pequeno compite con multinacionales sin ningun apoyo. Su familia paga mas por salud y educacion. Su barrio se queda sin guarderias. Este plan propone: credito para su negocio, comunas contratistas, guarderias publicas, comida barata del campo. Su barrio crece porque el gobierno invierte en quien trabaja."</div>
+            </div>
+
+            <!-- QUE NO DECIR - Tablero 5 -->
+            <div class="nodecir-section">
+                <div class="nodecir-box">
+                    <div class="nodecir-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2zm0-2h2V7h-2z"/></svg>
+                        Que NO decir nunca (Tablero 5)
+                    </div>
+                    <div class="nodecir-grid">
+                        <div class="nodecir-no">
+                            <div class="nodecir-col-title">NO Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Golpe al capital"</li>
+                                <li>"Empresarios explotadores"</li>
+                                <li>"Estado omnipresente"</li>
+                            </ul>
+                        </div>
+                        <div class="nodecir-si">
+                            <div class="nodecir-col-title">SI Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Apoyo al pequeno comercio"</li>
+                                <li>"Proteccion al que emprende"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tablero-separator"></div>
+
+    <!-- ============================================
+         TABLERO 6: TUS HIJOS MERECEN HERRAMIENTAS, NO DEUDAS
+    ============================================ -->
+    <section class="tablero-section" id="tablero6">
+        <div class="tablero-hero">
+            <div class="tablero-hero-content">
+                <span class="tablero-label">Tablero 6</span>
+                <h2 class="tablero-title">Tus hijos merecen herramientas, no deudas</h2>
+                <p class="tablero-desc">2M estudiantes con utiles gratis | $800K-$1M por estudiar | Programacion e IA gratis con el SENA. Abelardo privatiza educacion vs. este plan fortalece la publica.</p>
+                <div class="tablero-sep"></div>
+            </div>
+        </div>
+
+        <div class="fichas-section">
+            <div class="fichas-grid">
+
+                <!-- FICHA 6.1 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 6.1</div>
+                        <div class="ficha-title">2 Millones de Estudiantes con Utiles Gratis</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Matricula cero</strong> en 67 IES publicas: 800.000+ estudiantes beneficiados en 2024</li>
+                                <li>Cobertura al <strong>95%</strong> de matriculados en instituciones publicas</li>
+                                <li>Inversion de <strong>$4 billones</strong> entre 2023-2024 en gratuidad</li>
+                                <li><strong>190.000 nuevos estudiantes</strong> entre 2022-2024</li>
+                                <li>Desercion universitaria <strong>bajo del 8%</strong> por primera vez</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Ministerio de Educacion, SNIES, Presidencia jul 2024/2025</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>2 millones</strong> de estudiantes con utiles, mochila y uniforme completamente gratis</li>
+                                <li>Kits que incluyen todo: <strong>utiles + mochila + uniforme + zapatos</strong></li>
+                                <li>Ninguna mama se endeuda en enero</li>
+                                <li>Ahorro estimado: <strong>$200.000-$300.000 por hijo por ano</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"La matricula gratis en la universidad ya es real: 800.000 estudiantes la tienen hoy. Pero en enero sigue siendo el mes del susto: utiles, mochila, uniforme. Una mama de tres hijos gasta mas de $300.000. El plan propone 2 millones de estudiantes con kits escolares completos. Ninguna mama se endeuda en enero."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 800.000 ya tienen matricula gratis. 2 millones tendran todo gratis.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 6.2 -->
+                <div class="ficha-card fade-in fade-in-delay-1">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 6.2</div>
+                        <div class="ficha-title">$800.000 a $1 Millon por Estudiar</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Jovenes en Paz</strong>: $1 millon mensual por estudiar y trabajar</li>
+                                <li><strong>10.000 jovenes</strong> vinculados en primera etapa</li>
+                                <li><strong>800 se graduaron</strong> de bachillerato o tecnico</li>
+                                <li><strong>40%</strong> tuvo alta permanencia</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: Presidencia, Prosperidad Social</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>$800.000 a $1.000.000 mensual</strong> para jovenes en universidad publica o Servicio para la Paz</li>
+                                <li>Cobertura nacional sin barreras burocraticas</li>
+                                <li>Estudiar ya no es condena a pobreza: es camino con apoyo</li>
+                                <li>Financiamiento: acabar privilegios tributarios de los de arriba</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"'Jovenes en Paz' ya paga $1 millon mensual por estudiar. Eso ya existe. Pero solo llego a 10.000 jovenes. El plan propone ampliarlo a nivel nacional. Su hijo que se levanta a las 5am para ir a la universidad publica, que trabaja los fines de semana para pagar los pasajes: ese joven merece este apoyo."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: $1 millon mensual ya es real. Ampliarlo nacional es la meta.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FICHA 6.3 -->
+                <div class="ficha-card fade-in">
+                    <div class="ficha-header">
+                        <div class="ficha-num">Ficha 6.3</div>
+                        <div class="ficha-title">Programacion e IA Gratis con el SENA</div>
+                    </div>
+                    <div class="ficha-body">
+                        <div class="bloque bloque-petro">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Lo que ya se hizo (Petro)
+                            </div>
+                            <ul class="bloque-content">
+                                <li>El <strong>SENA formo a miles de jovenes</strong> en oficios tecnicos</li>
+                                <li>Se fortalecio la educacion tecnica y tecnologica</li>
+                                <li><strong>75 de cada 100</strong> graduados se vinculan al mercado laboral</li>
+                            </ul>
+                            <div class="ficha-fuente">Fuente: SENA, Ministerio de Educacion</div>
+                        </div>
+                        <div class="bloque bloque-cepeda">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Lo que se propone (Cepeda)
+                            </div>
+                            <ul class="bloque-content">
+                                <li><strong>Programacion e inteligencia artificial gratis</strong> con el SENA (Acuerdo Digital Nacional)</li>
+                                <li><strong>Hubs Digitales Regionales</strong></li>
+                                <li>El futuro es codigo: el plan prepara a los jovenes para las carreras que el mundo necesita</li>
+                                <li>Dirigido a: trabajadores informales, jovenes, mujeres cabeza de hogar</li>
+                            </ul>
+                        </div>
+                        <div class="bloque-argumento">
+                            <div class="bloque-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                Argumento para el votante
+                            </div>
+                            <div class="argumento-texto">"El futuro no es charla: es codigo. Las carreras que el mundo necesita son programacion e inteligencia artificial. El plan propone formacion gratuita en eso con el SENA. Su hijo no tiene que pagar una universidad privada carisima: el SENA le ensena gratis. Y ademas recibe de $800.000 a $1 millon por estudiar. Herramientas, no deudas."</div>
+                            <div class="cifra-clave">
+                                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Cifra clave: 75 de cada 100 graduados del SENA ya consiguen empleo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTRASTE CON ABELARDO - Tablero 6 -->
+            <div class="contraste-box" style="margin-top: 30px;">
+                <div class="contraste-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Contraste con Abelardo (Obligatorio)
+                </div>
+                <div class="contraste-text">"Abelardo propone recortar el Estado un 40% y privatizar la educacion. Eso significa: matriculas mas caras, menos universidades publicas, sin apoyo para jovenes. Este plan propone: utiles gratis, dinero mensual para estudiar, programacion e IA gratis. Abelardo deja a sus hijos solos con el mercado. Este plan les da herramientas reales."</div>
+            </div>
+
+            <!-- QUE NO DECIR - Tablero 6 -->
+            <div class="nodecir-section">
+                <div class="nodecir-box">
+                    <div class="nodecir-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2zm0-2h2V7h-2z"/></svg>
+                        Que NO decir nunca (Tablero 6)
+                    </div>
+                    <div class="nodecir-grid">
+                        <div class="nodecir-no">
+                            <div class="nodecir-col-title">NO Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Educacion para todos" (suena a eslogan vacio)</li>
+                                <li>"El estado lo da todo"</li>
+                            </ul>
+                        </div>
+                        <div class="nodecir-si">
+                            <div class="nodecir-col-title">SI Decir:</div>
+                            <ul class="nodecir-list">
+                                <li>"Herramientas para el futuro"</li>
+                                <li>"Apoyo a quien se esfuerza"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="footer-text">
+            <strong>Kit de Campana &mdash; Plan de Gobierno 2026-2030</strong><br>
+            1. Identifique su tablero (del 1 al 6) y estudie SOLO esas fichas.<br>
+            2. Memorice la cifra clave de cada ficha. 3. Practique la apertura y el cierre.<br>
+            4. Conozca el contraste con Abelardo de su tablero. 5. NUNCA use las palabras prohibidas.<br>
+            6. SIEMPRE cite la fuente.
+        </div>
+    </footer>
+
+
+    <!-- ============================================
+         SCRIPTS
+    ============================================ -->
+    <script>
+        // ============================================
+        // NAVEGACION ACTIVA POR SCROLL
+        // ============================================
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.tablero-section');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop <= 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            // Si estamos en el hero, ninguno activo
+            const heroBottom = document.querySelector('.hero-main').getBoundingClientRect().bottom;
+            if (heroBottom > 100) {
+                current = '';
+            }
+
+            navBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-target') === current) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ============================================
+        // ANIMACION FADE-IN AL SCROLL
+        // ============================================
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // ============================================
+        // SMOOTH SCROLL PARA BOTONES DE NAV
+        // ============================================
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============================================
+        // ANIMACION ENTRADA HERO
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const heroElements = document.querySelectorAll('.hero-icon, .hero-title, .hero-subtitle, .hero-desc');
+            heroElements.forEach((el, i) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = `all 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${i * 0.12}s`;
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+
+        // ============================================
+        // SCROLL INDICATOR DESAPARECE AL SCROLL
+        // ============================================
+        const scrollIndicator = document.querySelector('.scroll-indicator');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0';
+                scrollIndicator.style.transition = 'opacity 0.3s';
+            } else {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+    </script>
+
+</body>
+</html>
